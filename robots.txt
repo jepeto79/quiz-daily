@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진에 사이트맵 위치를 알려 줍니다.
+Sitemap: https://jepeto79.github.io/quiz-daily/sitemap.xml
