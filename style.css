@@ -652,3 +652,9 @@ a { color: inherit; }
   .tabs, .search-wrap, .newsletter, .ad-slot, .toast, .join-btn, .copy-btn { display: none !important; }
   .card { break-inside: avoid; box-shadow: none; }
 }
+
+/* ---------- 상세 페이지 링크 (정적 목록에도 보입니다) ---------- */
+
+.card-more { margin: 0; font-size: 13px; }
+.card-more a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.card-more a:hover { text-decoration: underline; }

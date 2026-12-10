@@ -8,11 +8,36 @@ quiz-daily/
 ├─ index.html          화면 뼈대(SEO·Open Graph·AdSense 자리·뉴스레터 자리 포함)
 ├─ style.css           디자인(모바일 우선 → 720px 이상 2단)
 ├─ app.js              events.json 을 읽어 카드 목록·탭·검색·D-day·정답 복사 처리
+├─ build.py            ★ 정적 SEO 빌드: 목록을 HTML에 심고, 정답 상세 페이지·sitemap·RSS 생성
 ├─ data/events.json    ★ 매일 갱신하는 데이터 파일 (여기만 고치면 됩니다)
-├─ sitemap.xml         검색엔진용 사이트맵
+├─ q/                  이벤트별 정답 상세 페이지 (build.py가 생성, 날짜별로 쌓임)
+├─ about.html          사이트 소개 (애드센스 심사에 필요한 소개·운영 원칙)
+├─ privacy.html        개인정보처리방침
+├─ 404.html            없는 주소 안내 페이지
+├─ feed.xml            RSS (네이버·다음 검색 제출용)
+├─ sitemap.xml         검색엔진용 사이트맵 (build.py가 자동 갱신)
 ├─ robots.txt          크롤링 허용 + 사이트맵 위치
 └─ README.md           이 문서
 ```
+
+---
+
+## 0. 데이터를 고친 뒤에는 항상 `python3 build.py`
+
+```bash
+git -C . pull --rebase            # 다른 곳에서 바뀐 내용 먼저 받기
+python3 build.py                  # ★ 필수
+git add -A && git commit -m "data: 오늘 정답 갱신"
+git push origin main && git push origin main:gh-pages
+```
+
+`build.py`가 하는 일:
+1. `data/events.json`의 8건을 **index.html 안에 정적 HTML로 심습니다.** 자바스크립트를 실행하지 않는 검색로봇(네이버 예티 등)도 정답·마감일을 읽을 수 있게 하려는 것입니다. (화면에서는 app.js가 그 위에 다시 그립니다 — 사용자에게는 그대로입니다.)
+2. `<title>`·description·JSON-LD 구조화 데이터를 오늘 날짜로 바꿉니다.
+3. `q/{id}.html` 상세 페이지를 만듭니다. **한 번 만든 페이지는 지우지 않습니다.** 날짜별 정답 기록이 검색 유입 자산이 됩니다.
+4. `sitemap.xml`·`feed.xml`을 다시 씁니다.
+
+확인: `python3 build.py --check` (파일을 쓰지 않고 점검만).
 
 ---
 
