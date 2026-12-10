@@ -284,6 +284,12 @@ def build_index():
         )
         summary = "지금 응모 가능한 이벤트 <strong>%d건</strong> · 마감 임박순" % n
         feed_label = "오늘 정답"
+        today_count = sum(1 for i in SITE.alive if days_left(i["_deadline"]) == 0)
+        lead = (
+            "%s 기준, 지금 응모 가능한 이벤트 %d건%s입니다. 캐시워크·토스 같은 앱테크 정답과 "
+            "공공기관 퀴즈·설문 정답을 마감 임박순으로 정리했고, 카드의 ‘정답 복사’로 바로 옮길 수 있습니다."
+            % (md, n, "(오늘 마감 %d건)" % today_count if today_count else "")
+        )
     else:
         title = "정부지원금·소상공인 지원사업 마감 임박 %d건 (%s) - 지원금줍줍" % (n, md)
         desc = (
@@ -292,6 +298,12 @@ def build_index():
         )
         summary = "지금 접수 중인 지원사업 <strong>%d건</strong> · 마감 임박순" % n
         feed_label = "지원사업"
+        first = SITE.alive[0] if SITE.alive else None
+        lead = (
+            "%s 기준, 접수 마감이 남은 지원사업 %d건입니다.%s 대상·지원 금액·신청 방법은 공고 원문에서 "
+            "확인한 내용만 실었습니다."
+            % (md, n, " 가장 급한 마감은 %s %s입니다." % (short_date(first["_deadline"]), first.get("title")) if first else "")
+        )
 
     cards = "\n".join(card(i) for i in SITE.alive)
     static_block = (
@@ -329,6 +341,13 @@ def build_index():
     html_text = re.sub(
         r'<p class="summary" id="summary"[^>]*>.*?</p>',
         '<p class="summary" id="summary" role="status" aria-live="polite">%s</p>' % summary,
+        html_text,
+        count=1,
+        flags=re.S,
+    )
+    html_text = re.sub(
+        r'<p class="lead" id="lead">.*?</p>',
+        lambda m: '<p class="lead" id="lead">%s</p>' % esc(lead),
         html_text,
         count=1,
         flags=re.S,
@@ -437,7 +456,13 @@ def detail_page(item, related):
 
     if is_quiz:
         title_text = item.get("title") or ""
-        if "정답" in title_text:
+        date_hit = re.search(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일", title_text)
+        if "정답" in title_text and date_hit:
+            # "캐시워크 돈버는퀴즈 오늘의 정답 (12월 10일)" → "12월 10일 캐시워크 돈버는퀴즈 정답"
+            base_text = re.sub(r"\s*\([^)]*\d{1,2}\s*월[^)]*\d{1,2}\s*일[^)]*\)\s*$", "", title_text)
+            base_text = base_text.replace("오늘의 정답", "정답").strip()
+            page_title = "%s월 %s일 %s - 퀴즈줍줍" % (date_hit.group(1), date_hit.group(2), base_text)
+        elif "정답" in title_text:
             page_title = "%s - 퀴즈줍줍" % title_text
         else:
             page_title = "%s 정답·참여 방법 - 퀴즈줍줍" % title_text

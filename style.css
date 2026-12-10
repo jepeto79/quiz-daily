@@ -658,3 +658,7 @@ a { color: inherit; }
 .card-more { margin: 0; font-size: 13px; }
 .card-more a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .card-more a:hover { text-decoration: underline; }
+
+/* ---------- 목록 위 한 줄 소개 ---------- */
+
+.lead { margin: 0 0 14px; font-size: 13px; color: var(--ink-soft); line-height: 1.65; }
