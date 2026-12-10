@@ -140,6 +140,7 @@
         '<a class="join-btn" href="' + esc(ev.url) + '" target="_blank" rel="noopener nofollow">' + esc(ev.link_label || "바로 참여하기") + "</a>" +
       "</div>" +
       '<p class="card-source">출처 ' + sourceHTML + " · " + esc(ev.verified || "") + "</p>" +
+      '<p class="card-more"><a href="q/' + esc(ev.id) + '.html">정답 자세히 보기 &rsaquo;</a></p>' +
       "</article>";
   }
 
