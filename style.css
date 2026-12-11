@@ -211,6 +211,54 @@ a { color: inherit; }
 }
 .summary strong { color: var(--ink); }
 
+/* ---------- 텔레그램 구독 배너 ---------- */
+
+.subscribe {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #e8f4ff 0%, #eefaf4 100%);
+  border: 1px solid #cfe3f5;
+  border-radius: var(--radius);
+}
+.subscribe-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: -.01em;
+}
+.subscribe-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.subscribe-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #229ed9;            /* 텔레그램 파랑 */
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background .18s ease, transform .18s ease;
+}
+.subscribe-btn:hover { background: #1b8ac0; transform: translateY(-1px); }
+.subscribe-btn:focus-visible { outline: 3px solid rgba(34, 158, 217, .45); outline-offset: 2px; }
+.subscribe-btn--soon {
+  background: #dfe8f0;
+  color: var(--ink-soft);
+  cursor: default;
+}
+.subscribe-btn--soon:hover { background: #dfe8f0; transform: none; }
+.subscribe-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-faint);
+  line-height: 1.55;
+}
+
 /* ---------- 카드 피드 ---------- */
 
 .feed {

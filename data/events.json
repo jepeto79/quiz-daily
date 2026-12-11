@@ -4,7 +4,8 @@
     "tagline": "공공기관 퀴즈·앱테크 정답을 매일 정리",
     "base_url": "https://jepeto79.github.io/quiz-daily/",
     "updated_at": "2026-12-11T08:55:00+09:00",
-    "published_date": "2026-12-11"
+    "published_date": "2026-12-11",
+    "telegram_bot_url": ""
   },
   "events": [
     {

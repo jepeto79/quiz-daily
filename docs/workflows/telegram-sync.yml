@@ -1,0 +1,52 @@
+# 퀴즈줍줍 — 텔레그램 구독 수집 (10분마다)
+#
+# 이 파일은 GitHub 웹에서 .github/workflows/telegram-sync.yml 로 만들어야 합니다.
+# (Pickle 의 GitHub 연동에는 workflows 권한이 없어 자동 push 가 막힙니다 — docs/telegram-setup.md 3단계)
+#
+# 필요한 설정: Settings → Secrets and variables → Actions → New repository secret
+#   Name: TELEGRAM_BOT_TOKEN   /   Secret: BotFather 가 준 토큰
+name: telegram-sync
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # 10분마다 (UTC 기준, 시각과 무관)
+  workflow_dispatch:          # 손으로 한 번 돌려볼 때
+
+permissions:
+  contents: write             # 구독자 명단을 커밋하기 위해 필요
+
+concurrency:
+  group: telegram-data        # daily 워크플로와 같은 그룹 — 동시에 돌지 않게
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 구독자 수집 (getUpdates)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/telegram_bot.py sync
+
+      - name: 구독자 명단 커밋
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/subscribers.json data/telegram_state.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git commit -m "chore: 텔레그램 구독자 동기화"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep 5
+          done
+          echo "push 실패 — 다음 실행(10분 뒤)에서 다시 시도합니다."

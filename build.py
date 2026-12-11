@@ -18,6 +18,7 @@
 """
 import html
 import json
+import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -262,6 +263,53 @@ def card(item):
     return quiz_card(item) if SITE.kind == "quiz" else grant_card(item)
 
 
+# ---------------------------------------------------------------- 텔레그램 구독 배너
+# 봇을 만든 뒤 이 값을 채우면 index.html 의 구독 버튼이 활성화됩니다.
+#   1) 빌드할 때 환경변수로:  TELEGRAM_BOT_URL=https://t.me/내봇아이디 python3 build.py
+#   2) 저장소에 남기려면 data/grants.json 의 site 에 "telegram_bot_url": "https://t.me/내봇아이디" 추가
+# 값을 모르는 상태에서는 링크를 지어내지 않고 '준비 중' 버튼으로 둡니다.
+def telegram_bot_url():
+    url = (os.environ.get("TELEGRAM_BOT_URL") or "").strip()
+    if not url:
+        url = str((SITE.raw.get("site") or {}).get("telegram_bot_url") or "").strip()
+    return url
+
+
+def subscribe_banner():
+    url = telegram_bot_url()
+    is_quiz = SITE.kind == "quiz"
+    data_name = "events.json" if is_quiz else "grants.json"
+    if url:
+        cta = ('<a class="subscribe-btn" href="%s" target="_blank" rel="noopener">'
+               "텔레그램에서 구독하기</a>" % esc(url))
+        extra = ""
+    else:
+        cta = ('<span class="subscribe-btn subscribe-btn--soon" aria-disabled="true">'
+               "텔레그램 알림 준비 중</span>")
+        extra = " 알림 채널을 준비하고 있습니다. 그동안은 이 페이지에서 매일 확인하세요."
+    title = "📨 매일 아침 텔레그램으로 오늘의 정답 받기" if is_quiz else "📨 매일 아침 텔레그램으로 받기"
+    if is_quiz:
+        text = ("오늘의 퀴즈 정답과 응모 마감이 임박한 이벤트만 골라 매일 오전 9시에 보내 드립니다. "
+                "무료입니다.%s" % extra)
+    else:
+        text = "마감이 가까운 지원사업만 골라 매일 오전 9시에 보내 드립니다. 무료입니다.%s" % extra
+    note = ("구독하면 텔레그램 chat_id 하나만 저장하고, /stop 을 보내면 "
+            "바로 발송이 멈춥니다. 이름·전화번호는 받지 않습니다.")
+    lines = [
+        "  <!-- SUBSCRIBE:START — build.py가 다시 그립니다. 손으로 \uace0치지 마세요.",
+        "       버튼 링크: TELEGRAM_BOT_URL 환경변수 또는 data/%s 의 site.telegram_bot_url 에" % data_name,
+        "       https://t.me/<봇아이디> 를 넣고 python3 build.py 를 다시 실행하면 활성화됩니다. -->",
+        '  <aside class="subscribe" aria-label="텔레그램 무료 알림">',
+        '    <p class="subscribe-title">%s</p>' % title,
+        '    <p class="subscribe-text">%s</p>' % text,
+        "    %s" % cta,
+        '    <p class="subscribe-note">%s</p>' % note,
+        "  </aside>",
+        "  <!-- SUBSCRIBE:END -->",
+    ]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- index.html
 def build_index():
     path = ROOT / "index.html"
@@ -353,6 +401,14 @@ def build_index():
         flags=re.S,
     )
 
+    html_text = re.sub(
+        r"  <!-- SUBSCRIBE:START.*?<!-- SUBSCRIBE:END -->",
+        lambda m: subscribe_banner(),
+        html_text,
+        count=1,
+        flags=re.S,
+    )
+
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -413,11 +469,31 @@ DETAIL_STYLE = """
   .crumbs { margin: 18px 0 10px; font-size: 12.5px; color: var(--ink-faint); }
   .crumbs a { color: var(--ink-soft); text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; }
+  .detail-h1 { margin: 4px 0 8px; font-size: 22px; line-height: 1.38; letter-spacing: -.025em; }
+  .detail-lead { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
   .snapshot { margin: 0 0 14px; padding: 10px 14px; font-size: 12.5px; color: #6a5300;
     background: #fffbe9; border: 1px solid #f2e2a8; border-radius: 12px; }
   .card-more { margin: 0; font-size: 13px; }
   .card-more a { color: var(--accent); font-weight: 700; text-decoration: none; }
   .card-more a:hover { text-decoration: underline; }
+  .faq { margin: 28px 0 10px; }
+  .faq h2 { margin: 0 0 10px; font-size: 16px; letter-spacing: -.01em; }
+  .faq-list { display: grid; gap: 8px; }
+  .faq-item { padding: 11px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .faq-item summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "Q. "; color: var(--accent); font-weight: 700; }
+  .faq-item[open] summary { margin-bottom: 6px; }
+  .faq-item p { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .faq-item p a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .faq-item p a:hover { text-decoration: underline; }
+  .check-list { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .check-list li { padding: 10px 13px; font-size: 13px; color: var(--ink-soft); line-height: 1.65;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .check-list .ck { margin-right: 7px; color: var(--accent); font-weight: 700; }
+  .check-list strong { color: var(--ink); }
+  .check-list a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .check-list a:hover { text-decoration: underline; }
   .related { margin: 26px 0 10px; }
   .related h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: -.01em; }
   .related ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -448,40 +524,279 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 """
 
 
+def kdate_wd(d):
+    return "%d월 %d일(%s)" % (d.month, d.day, WEEKDAY[d.weekday()])
+
+
+def deadline_text(item):
+    """'12월 31일(목) 18:00' 형태. 시각이 00:00 이면 시각을 붙이지 않는다(하루 시작으로 오해 방지)."""
+    when = kdate_wd(item["_deadline"])
+    clock = (item.get("deadline_time") or "").strip()
+    if clock in ("", "00:00"):
+        return when
+    return "%s %s" % (when, clock)
+
+
+def quiz_date_label(text):
+    """제목에 박힌 '12월 11일' 같은 날짜를 찾는다. 없으면 None."""
+    hit = re.search(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일", text or "")
+    if not hit:
+        return None
+    return "%d월 %d일" % (int(hit.group(1)), int(hit.group(2)))
+
+
+def quiz_base_title(text):
+    """'캐시워크 돈버는퀴즈 오늘의 정답 (12월 11일)' → '캐시워크 돈버는퀴즈 정답'."""
+    base = re.sub(r"\s*\([^)]*\d{1,2}\s*월[^)]*\d{1,2}\s*일[^)]*\)\s*$", "", text or "")
+    base = base.replace("오늘의 정답", "정답").strip()
+    return base or (text or "").strip()
+
+
+def answer_summary(item):
+    """FAQ에 쓸 정답 요약. data/events.json 의 answers 배열만 그대로 옮긴다."""
+    answers = item.get("answers") or []
+    if not answers:
+        return ""
+    if len(answers) == 1:
+        return "정답은 %s입니다." % (answers[0].get("value") or "")
+    rows = " / ".join(
+        ("%s: %s" % (a.get("label"), a.get("value"))).strip(": ").strip() for a in answers
+    )
+    return "문항별 정답: %s." % rows
+
+
+def quiz_faq(item):
+    """data/events.json 에 실제로 있는 값만으로 만든 FAQ. 문항·정답·마감은 지어내지 않는다."""
+    faq = []
+    answers = item.get("answers") or []
+    if answers:
+        text = answer_summary(item)
+        if item.get("answer_note"):
+            text += " " + item["answer_note"]
+        faq.append(("정답이 무엇인가요?", text.strip(), None))
+    else:
+        faq.append((
+            "정답이 있나요?",
+            item.get("answer_note") or "정답을 고르는 퀴즈가 아니라 설문·투표로 참여하는 이벤트입니다.",
+            None,
+        ))
+
+    if item.get("howto"):
+        faq.append(("어떻게 참여(응모)하나요?", item["howto"], item.get("url")))
+
+    faq.append((
+        "언제까지 참여할 수 있나요?",
+        "마감은 %s %s입니다. 마감 이후에는 응모할 수 없습니다."
+        % (kdate_wd(item["_deadline"]), item.get("deadline_time") or "23:59"),
+        None,
+    ))
+
+    if item.get("announce"):
+        text = item["announce"].strip()
+        if not text.endswith((".", "다")):
+            text += "."
+        if "즉시" not in item["announce"]:
+            text += " 발표 일정은 주최 측 사정으로 바뀔 수 있습니다."
+        faq.append(("당첨자는 언제 발표하나요?", text, None))
+
+    if item.get("prize"):
+        faq.append(("경품은 무엇인가요?", item["prize"], None))
+
+    faq.append((
+        "이 정답 정보는 믿을 수 있나요?" if answers else "이 정보는 믿을 수 있나요?",
+        "이 페이지는 %s의 공개 안내를 정리한 것입니다. 확인 기록: %s. 출처: %s. "
+        "주최 측 사정으로 문항·정답·마감이 바뀔 수 있으니 응모 전 공식 페이지에서 한 번 더 확인하세요."
+        % (item.get("org") or "주최 측", item.get("verified") or "확인 시점", item.get("source") or "카드 하단 참고"),
+        None,
+    ))
+    return faq
+
+
+def grant_period(item):
+    when = deadline_text(item)
+    try:
+        start = kdate(parse_date(item["open"]))
+    except (KeyError, TypeError, ValueError):
+        return "%s까지" % when, when
+    return "%s부터 %s까지" % (start, when), when
+
+
+def grant_checklist(item):
+    """공고 데이터에 있는 값만 체크리스트로 만든다. 서류 목록처럼 데이터에 없는 항목은 '공고문에서 확인'으로 안내한다."""
+    rows = []
+    if item.get("target"):
+        rows.append(("지원 대상", ("내가 대상인지 확인: " + item["target"]), None))
+    amount = (item.get("amount_tag") or "").strip()
+    benefit = (item.get("benefit") or "").strip()
+    if amount or benefit:
+        text = ("%s — %s" % (amount, benefit)).strip(" —") if amount and benefit else (amount or benefit)
+        rows.append(("지원 금액·내용", text, None))
+    period, _deadline = grant_period(item)
+    rows.append(("신청 기간", "접수 %s" % period, None))
+    if item.get("howto") or item.get("url"):
+        text = item.get("howto") or "공고 원문의 신청 방법을 참고하세요."
+        rows.append(("접수처·신청 방법", "%s · %s" % (item.get("org") or "주관 기관", text), item.get("url")))
+    if item.get("contact"):
+        rows.append(("문의처", item["contact"], None))
+    rows.append(("제출 서류", "공고 원문에 첨부된 공고문의 ‘제출 서류’ 항목에서 확인하세요. 이 사이트는 공고에 적힌 대상·지원 내용·마감일만 정리하고, 서류 목록은 옮겨 적지 않습니다.", None))
+    return rows
+
+
+def grant_faq(item):
+    faq = []
+    if item.get("target"):
+        faq.append(("누가 신청할 수 있나요?", item["target"], None))
+    amount = (item.get("amount_tag") or "").strip()
+    benefit = (item.get("benefit") or "").strip()
+    if amount or benefit:
+        text = "%s — %s" % (amount, benefit) if amount and benefit else (amount or benefit)
+        faq.append(("얼마를, 무엇을 지원받나요?", text.strip(), None))
+    period, deadline_text = grant_period(item)
+    faq.append(("언제까지 신청하나요?", "접수 기간은 %s입니다. 마감 뒤에는 접수할 수 없습니다." % period, None))
+    if item.get("howto") or item.get("url"):
+        text = item.get("howto") or "공고 원문에 적힌 방법으로 신청합니다."
+        if not text.endswith((".", "다")):
+            text += "."
+        if item.get("url"):
+            text += " 접수처 링크는 아래 카드의 ‘자세히 보기’ 버튼과 같습니다."
+        faq.append(("어디에, 어떻게 신청하나요?", text, item.get("url")))
+    faq.append((
+        "필요한 서류는 무엇인가요?",
+        "필요 서류와 세부 요건은 공고 원문에 첨부된 공고문의 ‘제출 서류’ 항목에 적혀 있습니다. "
+        "이 사이트는 서류 목록을 따로 정리하지 않으니, 신청 전 공고문을 확인하세요.",
+        None,
+    ))
+    if item.get("contact"):
+        faq.append(("문의는 어디로 하나요?", "문의처는 %s입니다." % item["contact"], None))
+    faq.append((
+        "이 정보는 언제 확인했나요?",
+        "공고 원문을 정리한 기록: %s. 출처: %s. 지원 내용과 마감은 주관 기관 사정으로 바뀔 수 있으니 "
+        "신청 전 공고 원문을 한 번 더 확인하세요."
+        % (item.get("verified") or "확인 시점", item.get("source") or "카드 하단 참고"),
+        None,
+    ))
+    return faq
+
+
+def faq_html(faq, heading, checklist=None, link_label="참여 링크 열기"):
+    """FAQ(접이식) + (지원금줍줍이면) 체크리스트. 문항 텍스트는 JSON-LD와 같은 내용."""
+    parts = []
+    if checklist:
+        rows = "".join(
+            '<li><span class="ck">☐</span><strong>%s</strong> %s%s</li>'
+            % (
+                esc(name),
+                esc(text),
+                (' <a href="%s" target="_blank" rel="noopener nofollow">접수처 열기</a>' % esc(link)) if link else "",
+            )
+            for name, text, link in checklist
+        )
+        parts.append('<ul class="check-list">%s</ul>' % rows)
+    rows = []
+    for question, answer, link in faq:
+        link_html = (
+            ' <a href="%s" target="_blank" rel="noopener nofollow">%s</a>'
+            % (esc(link), esc(link_label))
+            if link
+            else ""
+        )
+        rows.append(
+            '<details class="faq-item"><summary>%s</summary><p>%s%s</p></details>'
+            % (esc(question), esc(answer), link_html)
+        )
+    parts.append('<div class="faq-list">%s</div>' % "".join(rows))
+    return (
+        '<section class="faq" id="faq" aria-labelledby="faq-title">'
+        '<h2 id="faq-title">%s</h2>%s</section>' % (esc(heading), "".join(parts))
+    )
+
+
 def detail_page(item, related):
     days = days_left(item["_deadline"])
     cat = item.get("category")
     label = SITE.cat_label.get(cat, "")
     is_quiz = SITE.kind == "quiz"
+    title_text = (item.get("title") or "").strip()
+    answers = item.get("answers") or []
+    when_text = deadline_text(item)
 
     if is_quiz:
-        title_text = item.get("title") or ""
-        date_hit = re.search(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일", title_text)
-        if "정답" in title_text and date_hit:
-            # "캐시워크 돈버는퀴즈 오늘의 정답 (12월 10일)" → "12월 10일 캐시워크 돈버는퀴즈 정답"
-            base_text = re.sub(r"\s*\([^)]*\d{1,2}\s*월[^)]*\d{1,2}\s*일[^)]*\)\s*$", "", title_text)
-            base_text = base_text.replace("오늘의 정답", "정답").strip()
-            page_title = "%s월 %s일 %s - 퀴즈줍줍" % (date_hit.group(1), date_hit.group(2), base_text)
-        elif "정답" in title_text:
-            page_title = "%s - 퀴즈줍줍" % title_text
+        date_label = quiz_date_label(title_text)
+        base = quiz_base_title(title_text)
+        has_answers = bool(answers)
+        name = re.sub(r"\s*정답\s*$", "", base)  # '…돈버는퀴즈 정답' → '…돈버는퀴즈' (h1에서 '정답' 중복 방지)
+        if date_label:
+            page_title = "%s %s · 응모방법 · 마감일 - 퀴즈줍줍" % (date_label, base if has_answers else name)
+            h1 = "%s %s 정답과 응모 방법·마감일" % (date_label, name)
+        elif has_answers:
+            page_title = "%s 정답 · 응모방법 · 마감일 - 퀴즈줍줍" % title_text
+            h1 = "%s 정답과 응모 방법·마감일" % re.sub(r"\s*정답\s*$", "", title_text)
         else:
-            page_title = "%s 정답·참여 방법 - 퀴즈줍줍" % title_text
-        answers = item.get("answers") or []
-        first = answers[0]["value"] if answers else (item.get("answer_note") or "")
+            page_title = "%s 응모방법 · 마감일 - 퀴즈줍줍" % title_text
+            h1 = "%s 참여 방법과 마감일" % title_text
+        if not has_answers:
+            h1 += " (정답 없는 설문)"
+            count = "정답 없는 설문·투표"
+        elif len(answers) == 1:
+            count = "정답: %s" % answers[0].get("value")
+        else:
+            count = "문항별 정답 %d개" % len(answers)
+        head = "%s %s" % (date_label, base) if date_label else title_text
         page_desc = clip(
-            "%s 정답: %s. 마감 %s %s. %s"
-            % (title_text, first, short_date(item["_deadline"]),
-               item.get("deadline_time") or "", item.get("howto") or ""),
+            "%s · %s · 마감일 %s %s · 응모방법 %s · 경품 %s"
+            % (head, count, short_date(item["_deadline"]), item.get("deadline_time") or "",
+               clip(item.get("howto") or "공식 페이지에서 참여", 52),
+               clip(item.get("prize") or "카드 참고", 20)),
             155,
+        )
+        if has_answers:
+            lead = (
+                "%s(%s)의 정답과 응모 방법·마감일을 정리했습니다. 마감은 %s, 경품은 %s입니다. "
+                "아래 카드의 정답을 복사해 참여 링크에서 제출하세요."
+                % (title_text, item.get("org") or "주최 측", when_text, item.get("prize") or "카드 참고")
+            )
+        else:
+            lead = (
+                "%s(%s)의 응모 방법과 마감일을 정리했습니다. 정답을 고르는 퀴즈가 아니라 설문·투표로 참여하며, "
+                "마감은 %s, 경품은 %s입니다."
+                % (title_text, item.get("org") or "주최 측", when_text, item.get("prize") or "카드 참고")
+            )
+        faq_items = quiz_faq(item)
+        faq_section = faq_html(
+            faq_items, "자주 묻는 질문(FAQ)",
+            link_label=item.get("link_label") or "참여 링크 열기",
         )
     else:
-        page_title = "%s - 지원 대상·금액·마감일 | 지원금줍줍" % (item.get("title") or "")
+        region = (item.get("region") or "").strip()
+        in_title = bool(region) and (region in title_text)
+        # 제목 앞에 지역을 붙여 검색어('안양 창업', '경기 마을기업')와 붙게 합니다. '전국'은 붙이지 않습니다.
+        prefix = "[%s] " % region if region and region != "전국" and not in_title else ""
+        region_word = ("%s " % region) if region and not in_title else ""
+        page_title = "%s%s 신청방법 · 지원금액 · 마감일 - 지원금줍줍" % (prefix, title_text)
+        h1 = "%s 지원 대상·지원금액·신청 방법·마감일" % title_text
         page_desc = clip(
-            "%s | 대상: %s | 지원: %s | 접수 마감 %s. %s"
-            % (item.get("title"), item.get("target"), item.get("benefit"),
-               short_date(item["_deadline"]), item.get("org") or ""),
+            "%s%s · 마감일: %s · 지원금액: %s · 대상: %s · 신청방법: %s"
+            % (region_word, title_text, when_text,
+               clip(item.get("amount_tag") or "공고 참고", 22),
+               clip(item.get("target") or "공고 참고", 34),
+               clip(item.get("howto") or "공고 원문 참고", 46)),
             155,
         )
+        lead = (
+            "%s 공고입니다. 지원 대상·지원 금액·신청 방법·마감일을 공고 원문에서 확인해 정리했고, "
+            "접수 마감은 %s입니다." % (item.get("org") or "주관 기관", when_text)
+        )
+        faq_items = grant_faq(item)
+        faq_section = faq_html(
+            faq_items,
+            "신청 전 체크리스트 & 자주 묻는 질문(FAQ)",
+            checklist=grant_checklist(item),
+            link_label="접수처 링크 열기",
+        )
+
+    if len(page_title) > 66:
+        # 사이트 이름은 검색결과에서 잘리기 쉬우니, 긴 제목에서는 사이트 이름을 빼고 키워드를 남깁니다.
+        page_title = page_title.replace(" - 퀴즈줍줍", "").replace(" - 지원금줍줍", "")
 
     canonical = SITE.detail_url(item)
     og_image = SITE.base + "assets/og-cover.png"
@@ -489,9 +804,10 @@ def detail_page(item, related):
     body_card = quiz_card(item, with_answer=False) if is_quiz else grant_card(item)
     # 상세 페이지에서는 목록으로 돌아가는 링크를 쓰지 않습니다(상대 경로가 달라짐).
     body_card = re.sub(r'<p class="card-more">.*?</p>', "", body_card, count=1, flags=re.S)
+    # 상세 페이지는 위 <h1>이 제목 역할을 하므로 카드 안의 같은 제목(h2)은 뺍니다.
+    body_card = re.sub(r'<h2 class="card-title">.*?</h2>', "", body_card, count=1, flags=re.S)
     if is_quiz:
         # 정답 행에는 복사 버튼을 붙입니다(정적 HTML + 작은 스크립트).
-        answers = item.get("answers") or []
         block = ""
         if answers:
             rows = "".join(
@@ -535,10 +851,9 @@ def detail_page(item, related):
             % ("정답" if SITE.kind == "quiz" else "지원사업", items_html)
         )
 
-    ld = {
-        "@context": "https://schema.org",
+    article_ld = {
         "@type": "Article",
-        "headline": (item.get("title") or "")[:110],
+        "headline": title_text[:110],
         "description": page_desc,
         "url": canonical,
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
@@ -551,20 +866,43 @@ def detail_page(item, related):
         "isPartOf": {"@type": "WebSite", "name": SITE.name, "url": SITE.base},
         "about": {"@type": "Thing", "name": label},
     }
+    faq_ld = {
+        "@type": "FAQPage",
+        "@id": canonical + "#faq",
+        "url": canonical,
+        "inLanguage": "ko-KR",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer, _link in faq_items
+        ],
+    }
+    breadcrumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE.name, "item": SITE.base},
+            {"@type": "ListItem", "position": 2, "name": title_text, "item": canonical},
+        ],
+    }
+    ld = {"@context": "https://schema.org", "@graph": [article_ld, faq_ld, breadcrumb_ld]}
 
-    status_note = ""
     if days < 0:
         status_note = (
             '<p class="snapshot">이 %s는 <strong>%s 마감</strong>되었습니다. '
             "지금 응모·신청 가능한 목록은 <a href=\"../\">%s 홈</a>에서 확인하세요.</p>"
-            % ("이벤트" if SITE.kind == "quiz" else "공고", short_date(item["_deadline"]), SITE.name)
+            % ("이벤트" if is_quiz else "공고", short_date(item["_deadline"]), SITE.name)
         )
     else:
         status_note = (
             '<p class="snapshot">이 페이지는 %s 기준 정보입니다. %s 주최 측 사정으로 바뀔 수 있으니 '
             "이용 전 공식 페이지를 한 번 더 확인하세요.</p>"
-            % (kdate(TODAY), "마감·경품은" if SITE.kind == "quiz" else "마감·지원 내용은")
+            % (kdate(TODAY), "마감·경품은" if is_quiz else "마감·지원 내용은")
         )
+
+    heading_html = '<h1 class="detail-h1">%s</h1>\n  <p class="detail-lead">%s</p>' % (esc(h1), esc(lead))
 
     return """<!DOCTYPE html>
 <html lang="ko">
@@ -611,8 +949,10 @@ def detail_page(item, related):
 </header>
 <main class="wrap detail-wrap">
   <nav class="crumbs" aria-label="위치"><a href="../">{site}</a> › <span>{label}</span></nav>
+  {heading}
   {status}
   {card}
+  {faq}
   {related}
   <p class="detail-foot">자료 출처와 확인 시점은 카드 하단에 적혀 있습니다. 이 사이트는 각 기관·앱의 공개 안내를 정리해 알려 드리는 정보 사이트이며, 응모·신청을 대신하지 않습니다. · <a href="../">오늘 목록 전체 보기</a></p>
 </main>
@@ -640,8 +980,10 @@ def detail_page(item, related):
         md=kdate(TODAY),
         dlabel=dday_label(days),
         label=esc(label),
+        heading=heading_html,
         status=status_note,
         card=body_card,
+        faq=faq_section,
         related=related_html,
         script=DETAIL_SCRIPT,
     )
@@ -651,7 +993,9 @@ def build_details():
     out = ROOT / SITE.detail_dir
     out.mkdir(exist_ok=True)
     written = 0
-    for item in SITE.alive:
+    # 마감된 항목의 상세 페이지도 FAQ·구조화 데이터를 갖도록 전체 항목을 다시 씁니다.
+    # (페이지는 지우지 않고, 지난 날짜의 '정답' 검색 유입을 계속 받습니다.)
+    for item in SITE.items:
         related = [r for r in SITE.alive if r is not item][:5]
         path = out / ("%s.html" % item["id"])
         text = detail_page(item, related)
@@ -764,4 +1108,5 @@ if __name__ == "__main__":
     print("[%s] %s" % (TODAY.isoformat(), SITE.name))
     print("  제목: %s" % title)
     print("  현재 노출 %d건 · 상세 페이지 신규/갱신 %d개 · 사이트맵 URL %d개 · RSS %d건" % (n, written, urls, feeds))
+    print("  텔레그램 구독 버튼: %s" % (telegram_bot_url() or "준비 중(링크 미설정)"))
     print("  확인: %s  (정적 카드가 HTML에 들어갔는지 브라우저 '페이지 소스 보기'로 확인)" % SITE.base)

@@ -1,0 +1,61 @@
+# 퀴즈줍줍 — 매일 아침 텔레그램 알림 발송 (08:55 KST)
+#
+# 이 파일은 GitHub 웹에서 .github/workflows/telegram-daily.yml 로 만들어야 합니다.
+# (Pickle 의 GitHub 연동에는 workflows 권한이 없어 자동 push 가 막힙니다 — docs/telegram-setup.md 3단계)
+#
+# 필요한 설정: Settings → Secrets and variables → Actions → New repository secret
+#   Name: TELEGRAM_BOT_TOKEN   /   Secret: BotFather 가 준 토큰
+name: telegram-daily
+
+on:
+  schedule:
+    - cron: "55 23 * * *"     # UTC 23:55 = KST 08:55
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "오늘 이미 보냈어도 다시 발송"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-data        # sync 워크플로와 같은 그룹 — 명단 파일 충돌 방지
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 오늘의 퀴즈·정답과 마감 임박 이벤트 발송
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_FORCE: ${{ inputs.force }}
+        run: |
+          FLAG=""
+          if [ "$TELEGRAM_FORCE" = "true" ]; then FLAG="--force"; fi
+          python3 scripts/telegram_bot.py daily $FLAG
+
+      - name: 발송 상태 커밋
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/subscribers.json data/telegram_state.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git commit -m "chore: 텔레그램 발송 상태 갱신"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep 5
+          done
+          echo "push 실패 — 다음 실행에서 다시 시도합니다."
