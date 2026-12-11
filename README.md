@@ -10,7 +10,10 @@ quiz-daily/
 ├─ app.js              events.json 을 읽어 카드 목록·탭·검색·D-day·정답 복사 처리
 ├─ build.py            ★ 정적 SEO 빌드: 목록을 HTML에 심고, 정답 상세 페이지·sitemap·RSS 생성
 ├─ data/events.json    ★ 매일 갱신하는 데이터 파일 (여기만 고치면 됩니다)
-├─ q/                  이벤트별 정답 상세 페이지 (build.py가 생성, 날짜별로 쌓임)
+├─ q/                  이벤트별 정답 상세 페이지 (build.py가 생성, 날짜별로 쌓임 — FAQ·구조화 데이터 포함)
+├─ scripts/telegram_bot.py 텔레그램 알림 봇 (구독자 수집·매일 발송, 표준 라이브러리만)
+├─ docs/telegram-setup.md  ★ 텔레그램 봇 켜는 순서 (BotFather → Secret → 워크플로 2개)
+├─ docs/workflows/     GitHub Actions 워크플로 원본 (웹에서 .github/workflows/ 로 옮겨야 실행)
 ├─ about.html          사이트 소개 (애드센스 심사에 필요한 소개·운영 원칙)
 ├─ privacy.html        개인정보처리방침
 ├─ 404.html            없는 주소 안내 페이지
@@ -35,7 +38,11 @@ git push origin main && git push origin main:gh-pages
 1. `data/events.json`의 8건을 **index.html 안에 정적 HTML로 심습니다.** 자바스크립트를 실행하지 않는 검색로봇(네이버 예티 등)도 정답·마감일을 읽을 수 있게 하려는 것입니다. (화면에서는 app.js가 그 위에 다시 그립니다 — 사용자에게는 그대로입니다.)
 2. `<title>`·description·JSON-LD 구조화 데이터를 오늘 날짜로 바꿉니다.
 3. `q/{id}.html` 상세 페이지를 만듭니다. **한 번 만든 페이지는 지우지 않습니다.** 날짜별 정답 기록이 검색 유입 자산이 됩니다.
+   - 제목·설명에 날짜·서비스명·`정답·응모방법·마감일` 키워드, 본문에 `h1`과 **자주 묻는 질문(FAQ)** 을 넣습니다.
+   - `FAQPage`·`BreadcrumbList` JSON-LD를 함께 넣어 검색결과에 질문이 노출될 수 있게 합니다.
+   - FAQ 문항은 `data/events.json` 의 실제 값(정답·참여 방법·마감·발표·경품·확인 기록)만으로 만듭니다. 데이터에 없는 사실은 넣지 않습니다.
 4. `sitemap.xml`·`feed.xml`을 다시 씁니다.
+5. 상단 **텔레그램 구독 배너**를 다시 그립니다. 봇 주소가 없으면 "준비 중" 버튼으로 둡니다(링크를 지어내지 않음).
 
 확인: `python3 build.py --check` (파일을 쓰지 않고 점검만).
 
@@ -179,7 +186,23 @@ AdSense는 쿠키를 사용하므로 아래 내용을 담은 `privacy.html`을 �
 
 ---
 
-## 5. 검색 유입 세팅 (선택이지만 효과가 큽니다)
+## 5. 텔레그램 알림 (무료, 서버 없음)
+
+매일 아침 9시에 오늘의 퀴즈 정답과 마감 임박 이벤트를 텔레그램으로 보내는 파이프라인이 들어 있습니다.
+**봇만 만들면 켜집니다.** 순서는 [`docs/telegram-setup.md`](docs/telegram-setup.md) 에 3분 단위로 적어 두었습니다.
+
+1. BotFather 에서 `/newbot` → 봇 이름 `퀴즈줍줍`, 사용자 이름 `quiz_daily_bot` → **토큰 복사**
+2. 저장소 → Settings → Secrets and variables → Actions → `TELEGRAM_BOT_TOKEN` 등록
+3. GitHub 웹에서 워크플로 2개 만들기 (Pickle 의 GitHub 연동에는 workflows 권한이 없어 웹에서 직접 만듭니다)
+   `docs/workflows/telegram-sync.yml` → `.github/workflows/telegram-sync.yml`
+   `docs/workflows/telegram-daily.yml` → `.github/workflows/telegram-daily.yml`
+4. `data/events.json` 의 `site.telegram_bot_url` 에 `https://t.me/quiz_daily_bot` 를 넣고 `python3 build.py` → 배너 활성화
+
+토큰이 없으면 워크플로는 실패하지 않고 "미설정" 로그만 남깁니다. 메시지 미리보기는 `python3 scripts/telegram_bot.py --dry-run`.
+
+---
+
+## 6. 검색 유입 세팅 (선택이지만 효과가 큽니다)
 
 1. [Google Search Console](https://search.google.com/search-console) → URL 접두어에 사이트 주소 등록 → 소유 확인(HTML 태그를 `index.html` head에 붙임).
 2. **Sitemaps**에 `sitemap.xml` 제출.
@@ -193,7 +216,7 @@ AdSense는 쿠키를 사용하므로 아래 내용을 담은 `privacy.html`을 �
 
 ---
 
-## 6. 운영 체크리스트
+## 7. 운영 체크리스트
 
 - [ ] 매일 오전 `events.json` 갱신 + `site.updated_at` 수정
 - [ ] 마감 지난 이벤트가 화면에서 사라졌는지 확인(자동)
@@ -201,7 +224,7 @@ AdSense는 쿠키를 사용하므로 아래 내용을 담은 `privacy.html`을 �
 - [ ] 주 1회: 새 기관 이벤트 2~3건 추가, 오래된 항목 정리
 - [ ] 월 1회: AdSense 수익·방문자 수 확인, 제목·문구 A/B
 
-## 7. 지켜야 할 선
+## 8. 지켜야 할 선
 
 - **응모 대행 금지**: 사이트는 정보 제공만 합니다. 방문자 개인정보를 받아 대신 응모하면 통신판매·개인정보 이슈가 생깁니다.
 - **경품·기간은 주최 기관 기준**: 모든 카드에 출처 링크와 확인일을 남깁니다.
@@ -210,7 +233,7 @@ AdSense는 쿠키를 사용하므로 아래 내용을 담은 `privacy.html`을 �
 
 ---
 
-## 8. 로컬에서 확인하기
+## 9. 로컬에서 확인하기
 
 `index.html`을 더블클릭하면 브라우저 보안 정책 때문에 `data/events.json`을 읽지 못합니다.
 아래처럼 간단한 서버로 엽니다.
@@ -221,6 +244,6 @@ python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000
 ```
 
-## 9. 라이선스
+## 10. 라이선스
 
 코드(HTML/CSS/JS)는 자유롭게 사용·수정하세요. 각 기관의 상표·경품 이미지·기사 내용은 해당 권리자에게 있습니다.
