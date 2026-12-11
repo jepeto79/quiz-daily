@@ -749,17 +749,20 @@ def detail_page(item, related):
                clip(item.get("prize") or "카드 참고", 20)),
             155,
         )
+        who = item.get("org") or "주최 측"
+        subject = ("%s %s" % (date_label, name)) if date_label else "「%s」" % title_text
+        prize = item.get("prize") or "카드 참고"
         if has_answers:
             lead = (
-                "%s(%s)의 정답과 응모 방법·마감일을 정리했습니다. 마감은 %s, 경품은 %s입니다. "
+                "%s의 정답과 응모 방법·마감일을 정리했습니다. 주최는 %s, 마감은 %s, 경품은 %s입니다. "
                 "아래 카드의 정답을 복사해 참여 링크에서 제출하세요."
-                % (title_text, item.get("org") or "주최 측", when_text, item.get("prize") or "카드 참고")
+                % (subject, who, when_text, prize)
             )
         else:
             lead = (
-                "%s(%s)의 응모 방법과 마감일을 정리했습니다. 정답을 고르는 퀴즈가 아니라 설문·투표로 참여하며, "
-                "마감은 %s, 경품은 %s입니다."
-                % (title_text, item.get("org") or "주최 측", when_text, item.get("prize") or "카드 참고")
+                "%s의 응모 방법과 마감일을 정리했습니다. 정답을 고르는 퀴즈가 아니라 설문·투표로 참여하며, "
+                "주최는 %s, 마감은 %s, 경품은 %s입니다."
+                % (subject, who, when_text, prize)
             )
         faq_items = quiz_faq(item)
         faq_section = faq_html(
