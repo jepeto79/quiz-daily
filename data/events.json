@@ -3,8 +3,8 @@
     "name": "퀴즈줍줍",
     "tagline": "공공기관 퀴즈·앱테크 정답을 매일 정리",
     "base_url": "https://jepeto79.github.io/quiz-daily/",
-    "updated_at": "2026-12-12T08:55:00+09:00",
-    "published_date": "2026-12-12",
+    "updated_at": "2026-12-13T08:53:31+09:00",
+    "published_date": "2026-12-13",
     "telegram_bot_url": ""
   },
   "events": [
@@ -367,17 +367,394 @@
       "verified": "2026-12-12 · 캠페인 페이지 접속 확인(참여자 31만 명), 기간·경품은 정리글 2곳 대조"
     },
     {
-      "id": "cashwalk-2026-12-12",
+      "id": "lh-modular-quiz-2026",
+      "category": "public",
+      "title": "LH 초성퀴즈 — 공장에서 만든 집, 그 이름은?",
+      "org": "한국토지주택공사(LH)",
+      "deadline": "2026-12-13",
+      "deadline_time": "23:59",
+      "announce": "12월 16일 · 당첨자 개별 연락",
+      "prize": "네이버페이 포인트 5천 원권 · 30명 추첨",
+      "howto": "LH 공식 인스타그램을 팔로우하고 이벤트 게시물 댓글에 정답을 남긴 뒤, 프로필 링크의 구글폼까지 제출해야 응모 완료입니다. 댓글만 달면 추첨에서 빠집니다.",
+      "type": "quiz",
+      "question": "공장에서 미리 만든 공간을 현장에서 블록처럼 조립해 완성하는 주택은? (초성 힌트 ㅁㄷㄹㅈㅌ)",
+      "answers": [
+        {
+          "label": "정답",
+          "value": "모듈러주택"
+        }
+      ],
+      "answer_note": "공사 기간을 줄이고 균일한 시공 품질을 확보하는 탈현장 공법의 주택이라 '모듈러주택'입니다. 띄어쓰기 없이 한 낱말로 댓글에 남기세요.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc7zc8gH2QgrcMS0ZZ9d5IQL-J7wdmTzdIjgbBr-JVIXPq7vg/viewform",
+      "link_label": "참여 구글폼 제출하기",
+      "source": "LH 공식 인스타그램 이벤트 게시물",
+      "source_url": "https://www.instagram.com/p/DggeXP7D3Q0/",
+      "verified": "2026-12-13 · 게시물 원문에서 기간·경품·발표일 확인, 정답은 정리글 2곳 대조"
+    },
+    {
+      "id": "kjobworld-survey-2026",
+      "category": "free",
+      "title": "2026 한국잡월드 누리집 이용 만족도 조사",
+      "org": "한국잡월드",
+      "deadline": "2026-12-20",
+      "deadline_time": "23:59",
+      "announce": "12월 23일 · 당첨자 개별 통지",
+      "prize": "올리브영 모바일 상품권 2만 원권 · 30명 추첨",
+      "howto": "공지에 걸린 구글폼에서 누리집 이용 만족도와 개선 의견을 응답하고 이름·휴대전화 번호를 남기면 끝. 로그인 없이 3~5분입니다.",
+      "type": "survey",
+      "question": "",
+      "answers": [],
+      "answer_note": "정답이 없는 만족도 조사입니다. 올해 누리집에서 가장 자주 쓴 메뉴를 고르고, 개선 의견은 한 줄만 적어도 제출됩니다.",
+      "url": "https://forms.gle/MuyzeYMAJNfoFamU7",
+      "link_label": "설문 참여하기",
+      "source": "한국잡월드 새소식&공지 (2026-12-07)",
+      "source_url": "https://www.koreajobworld.or.kr/boardView.do?bid=1&idx=56310&mid=42&pageNo=&pageType=&portalMenuNo=39&rnum=622&searchField=0&searchString=&site=10",
+      "verified": "2026-12-13 · 공지 원문에서 기간·경품·발표일 확인"
+    },
+    {
+      "id": "moel-goodprice-survey-2026",
+      "category": "free",
+      "title": "착한가격업소 및 홈페이지 이용자 만족도 설문조사",
+      "org": "행정안전부 착한가격업소",
+      "deadline": "2026-12-16",
+      "deadline_time": "23:59",
+      "announce": "12월 중 · 착한가격업소 홈페이지 공지사항 게시",
+      "prize": "편의점 모바일 상품권 5천 원권 100명 + 우수 의견 아이스크림 1만 원권 3명",
+      "howto": "공지에 걸린 구글폼에서 만족도 문항에 답하고 개인정보 이용에 동의한 뒤 휴대전화 번호를 남기면 끝. 약 5분, 회원가입 없음.",
+      "type": "survey",
+      "question": "",
+      "answers": [],
+      "answer_note": "정답이 없는 설문입니다. 착한가격업소를 이용해 본 적이 없으면 '이용한 적 없음'을 고르면 관련 문항이 건너뛰어져 2분이면 끝납니다. 개선 의견을 구체적으로 적으면 우수 의견 3명에게 따로 1만 원권이 갑니다.",
+      "url": "https://forms.gle/ZUA4nJT8RPz4Vvo28",
+      "link_label": "설문 참여하기",
+      "source": "행정안전부 착한가격업소 공지사항 (2026-11-19)",
+      "source_url": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
+      "verified": "2026-12-13 · 공지 원문에서 기간·경품·발표 방법 확인"
+    },
+    {
+      "id": "kspo-value-survey-2026",
+      "category": "free",
+      "title": "KSPO 경영가치체계 진단 2차 국민설문",
+      "org": "서울올림픽기념국민체육진흥공단 · 소통24 모두의 광장",
+      "deadline": "2026-12-16",
+      "deadline_time": "23:59",
+      "announce": "별도 공지 없음 · 참여자 중 추첨 후 개별 안내",
+      "prize": "커피 모바일 쿠폰 5천 원 상당 · 200명 추첨",
+      "howto": "소통24 모두의 광장에 로그인한 뒤 설문에 응답하고 제출하면 응모됩니다. 약 3분, 대한민국 국민 누구나.",
+      "type": "survey",
+      "question": "",
+      "answers": [],
+      "answer_note": "정답이 없는 설문입니다. 공단의 핵심가치에 대한 인식과 기대 역할을 묻는 문항으로 3분이면 끝나지만, 이미 6천 명 가까이 참여해 경쟁은 있습니다.",
+      "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?qustnr_id=19a743dfccbb4e379b49ee225d36f56a",
+      "link_label": "설문 참여하기",
+      "source": "소통24 모두의 광장 설문 안내",
+      "source_url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?qustnr_id=19a743dfccbb4e379b49ee225d36f56a",
+      "verified": "2026-12-13 · 모두의 광장 페이지에서 기간·경품·대상 확인"
+    },
+    {
+      "id": "ktc-homepage-survey-2026",
+      "category": "free",
+      "title": "2026년 무역위원회 홈페이지 만족도 설문조사",
+      "org": "산업통상부 무역위원회",
+      "deadline": "2026-12-18",
+      "deadline_time": "23:59",
+      "announce": "12월 중 · 당첨자 개별 통보",
+      "prize": "모바일 상품권 1만 원 상당 · 150명 추첨",
+      "howto": "공지에 걸린 온라인 설문에서 무역위원회 홈페이지 이용 만족도를 응답하고 제출하면 끝. 회원가입 없이 약 6분, 최근 1년 이내 홈페이지 이용자가 대상입니다.",
+      "type": "survey",
+      "question": "",
+      "answers": [],
+      "answer_note": "정답이 없는 만족도 조사입니다. 주로 이용한 메뉴(무역구제 제도·공지사항·통계)를 고르고 개선 의견을 한 줄 적으면 됩니다.",
+      "url": "https://survey.panel.co.kr/156658",
+      "link_label": "설문 참여하기",
+      "source": "무역위원회 공지사항 (2026-12-07)",
+      "source_url": "https://www.ktc.go.kr/noticeView.do?bbsId=313&menuId=23",
+      "verified": "2026-12-13 · 공지 원문에서 기간·경품·설문 주소 확인"
+    },
+    {
+      "id": "daedeok-life-crossword-2026-12",
+      "category": "public",
+      "title": "《대덕라이프》 263호(12월) 십자말풀이",
+      "org": "대전광역시 대덕구",
+      "deadline": "2026-12-20",
+      "deadline_time": "23:30",
+      "announce": "별도 발표일 없음 · 당첨자 개별 문자 안내",
+      "prize": "모바일 기프티콘 추첨 (정답자 가운데)",
+      "howto": "12월호 지면에 실린 십자말풀이 정답을 네이버폼에 입력해 제출하면 끝. 로그인 없이 2~3분, 1인 1회이며 제출 후에는 수정할 수 없습니다.",
+      "type": "quiz",
+      "question": "가로 5칸 · 세로 5칸, 모두 10문항",
+      "answers": [
+        {
+          "label": "가로 1",
+          "value": "눈꽃"
+        },
+        {
+          "label": "가로 2",
+          "value": "연말정산"
+        },
+        {
+          "label": "가로 3",
+          "value": "붕어빵"
+        },
+        {
+          "label": "가로 4",
+          "value": "들말두레소리"
+        },
+        {
+          "label": "가로 5",
+          "value": "곶감"
+        },
+        {
+          "label": "세로 1",
+          "value": "눈사람"
+        },
+        {
+          "label": "세로 2",
+          "value": "지정석"
+        },
+        {
+          "label": "세로 3",
+          "value": "어린이"
+        },
+        {
+          "label": "세로 4",
+          "value": "보건소"
+        },
+        {
+          "label": "세로 5",
+          "value": "감탄사"
+        }
+      ],
+      "answer_note": "가로 4번 '들말두레소리'는 12월호 10면을 참고해야 하고, 세로 답이 가로 답과 맞물리니 글자 수를 확인하세요. 10칸 모두 맞혀야 추첨 대상입니다.",
+      "url": "https://form.naver.com/response/6bPFs7yGQOI",
+      "link_label": "정답 제출하기",
+      "source": "《대덕라이프》 2026년 12월호(263호) 십자말풀이 · 응모 폼",
+      "source_url": "https://www.daedeok.go.kr/ebook/site/src/viewer/main.php?host=main&popup=1&site=20261201_013253",
+      "verified": "2026-12-13 · 응모 폼과 마감(12/20 23:30) 확인, 정답은 정리글 3곳 대조"
+    },
+    {
+      "id": "toss-lucky-2026-12-13",
       "category": "apptech",
-      "title": "캐시워크 돈버는퀴즈 오늘의 정답 (12월 12일)",
+      "title": "토스 행운퀴즈·두근두근 1등 찍기 정답 (12월 13일)",
+      "org": "토스",
+      "deadline": "2026-12-13",
+      "deadline_time": "24:00",
+      "announce": "정답 입력 즉시 토스포인트 지급",
+      "prize": "토스포인트 (회차별 상이)",
+      "howto": "토스 앱 → 혜택 탭 → 행운퀴즈에서 문제를 열고 정답을 입력. 보상이 소진되면 조기 종료됩니다.",
+      "type": "quiz",
+      "question": "두근두근 1등 찍기 팀플전 — 오전 1회차는 하루 종일 사용해도 질리지 않을 상품, 오후 2회차는 오후에 열리는 상품",
+      "answers": [
+        {
+          "label": "오전 1회차",
+          "value": "홈데코 감성led조명"
+        },
+        {
+          "label": "오후 2회차",
+          "value": "하림 텐더스틱"
+        }
+      ],
+      "answer_note": "두근두근 1등 찍기는 정답이 정해진 퀴즈가 아니라 투표라, 정리 사이트들이 올린 예상 1위 값입니다. 오전 회차는 자정 직후 0시 24분, 오후 회차는 낮에 올라왔으니 앱 화면의 상품명과 같은지 확인하고 입력하세요. 상품명 띄어쓰기는 앱 표기를 따르면 됩니다.",
+      "url": "https://play.google.com/store/search?q=%ED%86%A0%EC%8A%A4&c=apps",
+      "link_label": "앱에서 참여",
+      "source": "팁is팁 12월 13일 토스 이벤트 · 포인트로그 12월 13일 · QUIZDAY 12월 13일",
+      "source_url": "https://pointlog.pickittt.co.kr/toss-lucky-quiz/",
+      "verified": "2026-12-13 · 당일 정답 3곳 대조 (투표형 예상값)"
+    },
+    {
+      "id": "shinhan-solquiz-2026-12-13",
+      "category": "apptech",
+      "title": "신한 쏠퀴즈·SOL페이 퀴즈팡팡 정답 (12월 13일)",
+      "org": "신한은행",
+      "deadline": "2026-12-13",
+      "deadline_time": "24:00",
+      "announce": "정답 입력 즉시 마이신한포인트 추첨 적립",
+      "prize": "마이신한포인트 (회차별 추첨)",
+      "howto": "신한 슈퍼SOL 앱에서 쏠퀴즈를 열어 정답을 입력하고, 같은 앱의 출석퀴즈와 SOL페이 퀴즈팡팡도 이어서 참여하세요. 출석퀴즈는 정답을 맞힐 때까지 다시 도전할 수 있습니다.",
+      "type": "quiz",
+      "question": "삼성 라이온즈 박승규 선수가 오늘 결혼합니다. 같은 운동선수인 신부 김선우 선수는 어떤 종목의 국가대표일까요?",
+      "answers": [
+        {
+          "label": "쏠퀴즈(쏠야구)",
+          "value": "근대5종"
+        },
+        {
+          "label": "SOL페이 퀴즈팡팡",
+          "value": "마샬 스피커"
+        },
+        {
+          "label": "출석퀴즈",
+          "value": "O"
+        }
+      ],
+      "answer_note": "퀴즈팡팡 문제는 '1원 결제로 연말 선물 당첨 기회가 생기는 디스커버 SOL께요! 이벤트의 경품이 아닌 것은?'이고 정답은 마샬 스피커입니다. 출석퀴즈는 '어닝콜 라이브'가 한국어 실시간 제공·시그널 분석&이슈요약·실적 공시를 준다는 설명으로 O입니다.",
+      "url": "https://play.google.com/store/search?q=%EC%8B%A0%ED%95%9C%20%EC%8A%88%ED%8D%BCSOL&c=apps",
+      "link_label": "앱에서 참여",
+      "source": "bnt뉴스 12월 13일 · quizbang 12월 13일 · 1p부터먹자 12월 13일",
+      "source_url": "https://www.bntnews.co.kr/article/view/bnt202612120134",
+      "verified": "2026-12-13 · 당일 정답 3곳 이상 대조"
+    },
+    {
+      "id": "kb-starquiz-2026-12-13",
+      "category": "apptech",
+      "title": "KB스타뱅킹 스타퀴즈 정답 (12월 13일)",
+      "org": "KB국민은행",
+      "deadline": "2026-12-13",
+      "deadline_time": "24:00",
+      "announce": "정답 입력 즉시 포인트리 적립",
+      "prize": "포인트리 (회차별 상이)",
+      "howto": "KB스타뱅킹 앱 이벤트 화면에서 스타퀴즈를 열고 정답 보기를 고르면 됩니다. 매일 0시에 새 문제가 열립니다.",
+      "type": "quiz",
+      "question": "부동산 거래신고는 매매계약 체결일로부터 OO일 이내에 해야 한다",
+      "answers": [
+        {
+          "label": "정답",
+          "value": "3번 30"
+        }
+      ],
+      "answer_note": "보기는 1. 10 / 2. 20 / 3. 30 / 4. 40이고 정답은 30일입니다. 부동산 거래신고 기한은 2020년 2월부터 60일에서 30일로 단축됐습니다.",
+      "url": "https://play.google.com/store/search?q=KB%EC%8A%A4%ED%83%80%EB%B1%85%ED%82%B9&c=apps",
+      "link_label": "앱에서 참여",
+      "source": "뽐뿌 12월 13일 · 12월 13일 정답 정리 2곳 · 캐치원",
+      "source_url": "https://azurecourse.tistory.com/7831",
+      "verified": "2026-12-13 · 당일 정답 3곳 대조"
+    },
+    {
+      "id": "kakaobank-ox-2026-12-13",
+      "category": "apptech",
+      "title": "카카오뱅크 OX·AI 이모지 퀴즈 정답 (12월 13일)",
+      "org": "카카오뱅크",
+      "deadline": "2026-12-13",
+      "deadline_time": "24:00",
+      "announce": "정답 입력 즉시 랜덤 포인트 지급",
+      "prize": "카카오뱅크 포인트 (회차별 상이)",
+      "howto": "카카오뱅크 앱 → 혜택 탭에서 OX 퀴즈는 O 또는 X를 고르고, AI 이모지 퀴즈는 'AI가 생각하는 퀴즈 풀고'에서 답을 직접 입력하면 됩니다. 매일 0시 10분에 OX 퀴즈가 새로 열립니다.",
+      "type": "quiz",
+      "question": "OX — 매일 걷고 혜택 받기에는 일주일 단위로 받을 수 있는 추가 혜택이 있다 / AI 이모지(오전 8시) — 운송수단 이모지를 보고 단어 맞히기",
+      "answers": [
+        {
+          "label": "OX 퀴즈",
+          "value": "O"
+        },
+        {
+          "label": "AI 이모지 퀴즈(오전 8시)",
+          "value": "경유지"
+        }
+      ],
+      "answer_note": "AI 이모지 퀴즈는 보기가 없어 단어를 직접 입력하고 유사도 수치로 확인하는 방식이니 '경유지'와 비슷한 낱말을 넣어 보세요. 문제는 오전 8시·낮 12시·오후 8시 하루 세 번 새로 열립니다.",
+      "url": "https://play.google.com/store/search?q=%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC&c=apps",
+      "link_label": "앱에서 참여",
+      "source": "아주경제 12월 13일 · 뽐뿌 12월 13일",
+      "source_url": "https://www.ajunews.com/view/20261213075532015",
+      "verified": "2026-12-13 · 당일 정답 2곳 대조"
+    },
+    {
+      "id": "bitbunny-quiz-2026-12-13",
+      "category": "apptech",
+      "title": "비트버니 오늘의 퀴즈 정답 (12월 13일)",
+      "org": "비트버니",
+      "deadline": "2026-12-13",
+      "deadline_time": "24:00",
+      "announce": "정답 입력 즉시 포인트 적립",
+      "prize": "비트버니 포인트 (상식·OX 각각)",
+      "howto": "비트버니 앱 → 오늘의 퀴즈에서 상식 퀴즈와 OX 퀴즈를 차례로 풀면 포인트가 적립됩니다.",
+      "type": "quiz",
+      "question": "상식: OOOOO란, 은행이 외화를 사고팔 때 기준으로 삼는 환율로, 여기에 수수료 성격의 차이를 더하거나 빼서 고객에게 적용할 환율을 정해요 / OX: 주식을 사고팔 때 매수 희망가와 매도 희망가 사이에는 보통 약간의 차이가 존재해요",
+      "answers": [
+        {
+          "label": "상식",
+          "value": "매매기준율"
+        },
+        {
+          "label": "OX",
+          "value": "O"
+        }
+      ],
+      "answer_note": "상식은 다섯 글자 '매매기준율'을 띄어쓰기 없이 입력하고, OX는 매수·매도 호가 사이에 실제로 가격 차이가 있어 O입니다.",
+      "url": "https://play.google.com/store/search?q=%EB%B9%84%ED%8A%B8%EB%B2%84%EB%8B%88&c=apps",
+      "link_label": "앱에서 참여",
+      "source": "앱테크킹 12월 13일 · 포인트로그 12월 13일 · 캐치원",
+      "source_url": "https://apptechking.com/quiz/bitbunny",
+      "verified": "2026-12-13 · 당일 정답 3곳 대조"
+    },
+    {
+      "id": "seoulbaekje-relic-quiz-2026",
+      "category": "public",
+      "title": "한성백제박물관 재개관 특별전 — 유물 이모티콘 퀴즈",
+      "org": "한성백제박물관 (서울특별시)",
+      "deadline": "2026-12-14",
+      "deadline_time": "23:59",
+      "announce": "12월 17일 · 당첨자 개별 DM, 경품은 12월 18일까지 발송",
+      "prize": "투썸플레이스 1만 원권 · 150명 추첨",
+      "howto": "한성백제박물관 인스타그램을 팔로우하고 이벤트 게시물에 좋아요를 누른 뒤, 유물 이모티콘 힌트 4문제의 정답과 전시 기대평을 댓글로 남기면 응모됩니다.",
+      "type": "quiz",
+      "question": "유물을 이모티콘으로 표현한 힌트를 보고 이름 맞히기 (4문항)",
+      "answers": [
+        {
+          "label": "1번",
+          "value": "삼국사기"
+        },
+        {
+          "label": "2번",
+          "value": "삼국유사"
+        },
+        {
+          "label": "3번",
+          "value": "흑유계수호"
+        },
+        {
+          "label": "4번",
+          "value": "세발토기"
+        }
+      ],
+      "answer_note": "정답 4개를 한 댓글에 번호와 함께 남기고 전시 기대평 한 줄을 덧붙이면 됩니다. 정답은 정리글 2곳이 같은 값으로 적었습니다.",
+      "url": "https://www.instagram.com/p/Dgo2wWEmYym/",
+      "link_label": "이벤트 게시물 열기",
+      "source": "한성백제박물관 인스타그램 이벤트 게시물 · 박물관 재개관 특별전 안내",
+      "source_url": "https://www.instagram.com/p/Dgo2wWEmYym/",
+      "verified": "2026-12-13 · 기간(12/7~12/14)·경품·발표일을 안내 3곳에서 대조, 정답 2곳 대조"
+    },
+    {
+      "id": "mpva-culture-quiz-2026-12",
+      "category": "public",
+      "title": "12월 보훈문화 종합 포털 퀴즈 이벤트",
+      "org": "국가보훈부 보훈문화 종합 포털",
+      "deadline": "2026-12-22",
+      "deadline_time": "23:30",
+      "announce": "12월 23일 · 포털 공지사항 게시",
+      "prize": "선물(모바일 상품권) · 정답자 중 100명 추첨",
+      "howto": "포털의 ‘12월 이달의 독립운동가’와 ‘12월 이달의 6·25전쟁영웅’ 자료를 읽고, 안내된 네이버폼에서 초성 힌트에 맞는 정답을 적으면 됩니다. 로그인 없이 3분.",
+      "type": "quiz",
+      "question": "12월 이달의 독립운동가·6·25전쟁영웅 자료에서 나오는 두 문항 (초성 힌트)",
+      "answers": [
+        {
+          "label": "독립운동가 문항",
+          "value": "비밀결사"
+        },
+        {
+          "label": "전쟁영웅 문항",
+          "value": "김정득"
+        }
+      ],
+      "answer_note": "12월 이달의 독립운동가는 평양사단 학병의거로, 학병들이 독립을 목표로 조직한 것이 ‘비밀결사’입니다. 12월의 6·25전쟁영웅은 흥남철수작전의 김정득 경감과 딘 E. 헤스 대령이고, 문항의 초성 힌트에 맞춰 ‘김정득’을 적으면 됩니다. 폼 화면의 초성과 글자 수를 한 번 더 확인하세요.",
+      "url": "https://naver.me/GgUaxiw4",
+      "link_label": "정답 제출하기",
+      "source": "보훈문화 종합 포털 12월 퀴즈 이벤트 안내 (2026-12-07)",
+      "source_url": "https://culture.mpva.go.kr/actv/cult/198",
+      "verified": "2026-12-13 · 포털 안내에서 기간·발표일·100명 확인, 정답 근거는 이달의 독립운동가·전쟁영웅 원문"
+    },
+    {
+      "id": "cashwalk-2026-12-13",
+      "category": "apptech",
+      "title": "캐시워크 돈버는퀴즈 오늘의 정답 (12월 13일)",
       "org": "캐시워크",
-      "deadline": "2026-12-12",
+      "deadline": "2026-12-13",
       "deadline_time": "24:00",
       "announce": "정답 입력 즉시 랜덤 적립 (선착순 상금 소진 시 종료)",
       "prize": "문항당 무작위 최대 1만 캐시",
       "howto": "캐시워크 앱 → 돈버는퀴즈에서 앱 화면의 문제를 먼저 확인한 뒤 같은 문항의 정답을 입력하세요. 한 문항은 1회만 참여됩니다. 새 문항은 보통 오전 10시부터 순차로 열립니다.",
       "type": "quiz",
-      "question": "12월 12일 오전까지 이어지는 주요 문항 5건",
+      "question": "12월 13일 오전 10시 이전까지 이어지는 캠페인 문항 4건",
       "answers": [
         {
           "label": "식품의약품안전처 깨끗하고 안심되는 음식점의 표시를 찾아라",
@@ -394,151 +771,14 @@
         {
           "label": "국민건강보험 내 건강보험료도 정산 대상일까",
           "value": "소득정산"
-        },
-        {
-          "label": "뷰카 시린케어 잇몸치약",
-          "value": "클래식민트"
         }
       ],
-      "answer_note": "12월 12일 오전 8시 50분 기준 캐시워크는 새 문항이 아직 확정 발표되지 않아, 12월 11일부터 이어지는 캠페인 문항 정답을 그대로 실었습니다(12월 12일 정리 페이지와 12월 11일 기사 대조). 오전 10시 이후 새로 뜬 문항은 이 목록에 없을 수 있으니 앱 화면 문구를 먼저 확인하고, 보상이 소진되면 조기 마감됩니다.",
+      "answer_note": "12월 13일 오전 8시 50분 기준 캐시워크는 새 문항이 아직 공개 전(오전 10시부터 순차 공개)이라, 12월 12일까지 이어진 캠페인 문항 정답을 그대로 실었습니다. 오전 10시 이후 새로 뜬 문항은 이 목록에 없을 수 있으니 앱 화면 문구를 먼저 확인하고, 보상이 소진되면 조기 마감됩니다.",
       "url": "https://play.google.com/store/search?q=%EC%BA%90%EC%8B%9C%EC%9B%8C%ED%81%AC&c=apps",
       "link_label": "앱에서 참여",
-      "source": "앱치킨 12월 12일 정리 · bnt뉴스 12월 11일 기사",
+      "source": "앱치킨 12월 12일 정리 · 앱테크허브 12월 13일(정답 확인 중)",
       "source_url": "https://appchicken.co.kr/cashwalk",
-      "verified": "2026-12-12 · 당일 정리 1곳 + 전일 기사 1곳 대조 (당일 신규 문항은 미확정)"
-    },
-    {
-      "id": "toss-lucky-2026-12-12",
-      "category": "apptech",
-      "title": "토스 행운퀴즈 오늘의 정답 (12월 12일)",
-      "org": "토스",
-      "deadline": "2026-12-12",
-      "deadline_time": "24:00",
-      "announce": "정답 입력 즉시 토스포인트 지급",
-      "prize": "토스포인트 (회차별 상이)",
-      "howto": "토스 앱 → 혜택 탭 → 행운퀴즈에서 문제를 열고 정답을 입력. 보상이 소진되면 조기 종료됩니다.",
-      "type": "quiz",
-      "question": "5년간 누적된 데이터로 매주 뽑는 핫플 랭킹 OOOOO에서 만나요",
-      "answers": [
-        {
-          "label": "정답",
-          "value": "캐치트렌드"
-        }
-      ],
-      "answer_note": "다섯 글자이고 띄어쓰기 없이 입력합니다. 같은 날 ‘아메리칸투어리스터 보스턴백’이 정답인 두근두근 1등 찍기 퀴즈도 뜨는데, 이건 정답이 정해진 퀴즈가 아니라 투표라서 정리 사이트의 예상 1위를 적어 둔 값입니다.",
-      "url": "https://play.google.com/store/search?q=%ED%86%A0%EC%8A%A4&c=apps",
-      "link_label": "앱에서 참여",
-      "source": "앱테크킹 12월 12일 정답 · 퀴즈 정리 블로그 12월 12일",
-      "source_url": "https://apptechking.com/quiz/toss",
-      "verified": "2026-12-12 · 당일 정답 2곳 대조"
-    },
-    {
-      "id": "shinhan-solquiz-2026-12-12",
-      "category": "apptech",
-      "title": "신한 쏠퀴즈·SOL페이 퀴즈팡팡 정답 (12월 12일)",
-      "org": "신한은행",
-      "deadline": "2026-12-12",
-      "deadline_time": "24:00",
-      "announce": "정답 입력 즉시 마이신한포인트 추첨 적립",
-      "prize": "마이신한포인트 (회차별 추첨)",
-      "howto": "신한 슈퍼SOL 앱에서 쏠퀴즈를 열어 정답을 입력하고, 같은 앱의 SOL페이 퀴즈팡팡도 이어서 참여하세요. 출석퀴즈는 정답을 맞힐 때까지 다시 도전할 수 있습니다.",
-      "type": "quiz",
-      "question": "미국 프로야구 메이저리그가 노사협약 만료로 직장 폐쇄에 들어간 가운데 노사가 협상을 재개했습니다. 이번 협상의 최대 쟁점은 무엇일까요?",
-      "answers": [
-        {
-          "label": "쏠퀴즈",
-          "value": "샐러리캡 도입"
-        },
-        {
-          "label": "SOL페이 퀴즈팡팡",
-          "value": "bhc"
-        }
-      ],
-      "answer_note": "퀴즈팡팡 문제는 ‘오늘은 신한 SOL페이 땡겨요 Day! 최대 13,000원 할인받을 수 있는 오늘의 땡데이 브랜드는?’입니다. 앱 화면 문장이 위 문제와 같은지 확인하고 입력하세요.",
-      "url": "https://play.google.com/store/search?q=%EC%8B%A0%ED%95%9C%20%EC%8A%88%ED%8D%BCSOL&c=apps",
-      "link_label": "앱에서 참여",
-      "source": "12월 12일 앱테크 정답 정리 3곳",
-      "source_url": "https://jhs5399.tistory.com/entry/%EC%95%B1%ED%85%8C%ED%81%AC-%ED%80%B4%EC%A6%88-%EC%A0%95%EB%8B%B5-%EB%AA%A8%EC%9D%8C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-1",
-      "verified": "2026-12-12 · 당일 정답 3곳 이상 대조"
-    },
-    {
-      "id": "kb-starquiz-2026-12-12",
-      "category": "apptech",
-      "title": "KB스타뱅킹 스타퀴즈 정답 (12월 12일)",
-      "org": "KB국민은행",
-      "deadline": "2026-12-12",
-      "deadline_time": "24:00",
-      "announce": "정답 입력 즉시 포인트리 적립",
-      "prize": "포인트리 (회차별 상이)",
-      "howto": "KB스타뱅킹 앱 이벤트 화면에서 스타퀴즈를 열고 정답 보기를 고르면 됩니다. 매일 0시에 새 문제가 열립니다.",
-      "type": "quiz",
-      "question": "KB모바일OOO는 별도 앱 설치 없이 모바일웹에서 금융상품 가입과 은행 업무를 처리할 수 있는 서비스이다",
-      "answers": [
-        {
-          "label": "정답",
-          "value": "브랜치"
-        }
-      ],
-      "answer_note": "보기 번호까지 나온 정리글 기준으로는 ‘1. 브랜치’입니다. 정답 단어만 입력하는 화면이면 ‘브랜치’만 적으면 됩니다.",
-      "url": "https://play.google.com/store/search?q=KB%EC%8A%A4%ED%83%80%EB%B1%85%ED%82%B9&c=apps",
-      "link_label": "앱에서 참여",
-      "source": "12월 12일 앱테크 정답 정리 2곳",
-      "source_url": "https://musicbob.tistory.com/5892",
-      "verified": "2026-12-12 · 당일 정답 2곳 대조"
-    },
-    {
-      "id": "kakaobank-ox-2026-12-12",
-      "category": "apptech",
-      "title": "카카오뱅크 OX 퀴즈 정답 (12월 12일)",
-      "org": "카카오뱅크",
-      "deadline": "2026-12-12",
-      "deadline_time": "24:00",
-      "announce": "정답 입력 즉시 랜덤 포인트 지급",
-      "prize": "카카오뱅크 포인트 (회차별 상이)",
-      "howto": "카카오뱅크 앱 이벤트 화면에서 OX 퀴즈를 열고 O 또는 X를 고르면 됩니다. 매일 0시 10분에 새로 열립니다.",
-      "type": "quiz",
-      "question": "‘매일 걷고 혜택 받기’에는 많이 걷지 못한 날에도 받을 수 있는 추가 혜택이 있다",
-      "answers": [
-        {
-          "label": "정답",
-          "value": "O"
-        }
-      ],
-      "answer_note": "목표 걸음 수를 채우지 못한 날에도 참여할 수 있는 추가 혜택이 있어 O입니다. 앱 화면 문장이 같은지 확인하고 누르세요.",
-      "url": "https://play.google.com/store/search?q=%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC&c=apps",
-      "link_label": "앱에서 참여",
-      "source": "캐치원 12월 12일 카카오뱅크 OX · 앱테크 정답 정리",
-      "source_url": "https://catchwon.com/kakaobank-ox-quiz/20261212/",
-      "verified": "2026-12-12 · 당일 정답 2곳 대조"
-    },
-    {
-      "id": "bitbunny-quiz-2026-12-12",
-      "category": "apptech",
-      "title": "비트버니 오늘의 퀴즈 정답 (12월 12일)",
-      "org": "비트버니",
-      "deadline": "2026-12-12",
-      "deadline_time": "24:00",
-      "announce": "정답 입력 즉시 포인트 적립",
-      "prize": "비트버니 포인트 (상식·OX 각각)",
-      "howto": "비트버니 앱 → 오늘의 퀴즈에서 상식 퀴즈와 OX 퀴즈를 차례로 풀면 포인트가 적립됩니다.",
-      "type": "quiz",
-      "question": "상식: OOOOO란, 환경 보전·농촌 유지·식품 안전처럼 농업이 사회에 주는 이로움을 지키도록 일정 의무를 다한 농업인에게 정부가 직접 돈을 지급하는 제도예요 / OX: 급여통장을 자주 바꾸면 신용점수에 직접적인 영향을 줘요",
-      "answers": [
-        {
-          "label": "상식",
-          "value": "공익직불제"
-        },
-        {
-          "label": "OX",
-          "value": "X"
-        }
-      ],
-      "answer_note": "급여통장 변경 자체는 신용점수 평가 항목이 아니어서 X입니다. 상식 문제는 다섯 글자 ‘공익직불제’를 띄어쓰기 없이 입력하세요.",
-      "url": "https://play.google.com/store/search?q=%EB%B9%84%ED%8A%B8%EB%B2%84%EB%8B%88&c=apps",
-      "link_label": "앱에서 참여",
-      "source": "12월 12일 앱테크 정답 정리 3곳",
-      "source_url": "https://ewlb.tistory.com/2664",
-      "verified": "2026-12-12 · 당일 정답 2곳 이상 대조"
+      "verified": "2026-12-13 · 당일 신규 문항 미확정, 12월 12일 정리 1곳 기준"
     }
   ]
 }
